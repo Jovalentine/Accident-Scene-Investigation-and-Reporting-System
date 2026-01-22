@@ -1,0 +1,24 @@
+# --- System & Environment ---
+.jill/
+venv/
+__pycache__/
+*.pyc
+
+# --- Security (CRITICAL) ---
+.env
+
+# --- Data & Media ---
+# Ignore the "more data" you mentioned
+data/
+# If you have test images/videos generated in static, ignore them too
+static/uploads/
+
+# --- Heavy Models ---
+# Ignore the massive Hugging Face cache
+models/blip/
+# Ignore YOLO weights (unless they are custom & small)
+models/yolo/*.pt
+
+# --- IDE Settings ---
+.vscode/
+.idea/

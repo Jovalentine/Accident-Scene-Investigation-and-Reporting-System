@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* ================= BASE ================= */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fb;
+    color: #1f2933;
+}
+
+.header {
+    background: linear-gradient(90deg, #0f4c81, #1e88e5);
+    color: white;
+    padding: 20px 30px;
+    text-align: center;
+}
+
+.title {
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Glass feel (future color upgrade ready) */
+.glass {
+    backdrop-filter: blur(10px);
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+    background: #1e88e5;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #0f4c81;
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background: #d32f2f;
+}
+
+.full {
+    width: 100%;
+}
+
+/* ================= INPUTS ================= */
+
+input, textarea {
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ccd6e0;
+    margin-top: 8px;
+    margin-bottom: 14px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================= TEXT ================= */
+
+.section-title {
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ================= BADGES ================= */
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e3f2fd;
+    color: #0f4c81;
+    font-size: 13px;
+    margin-right: 6px;
+}
+
+/* ================= LINKS ================= */
+
+a {
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ================= HR ================= */
+
+hr {
+    border: none;
+    border-top: 1px solid #e1e8f0;
+    margin: 20px 0;
+}
+
+/* ================= DASHBOARD ================= */
+
+.case-card {
+    margin-bottom: 18px;
+    transition: 0.3s;
+}
+
+.case-card:hover {
+    transform: translateY(-4px) scale(1.01);
+}
+
+.case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.case-id {
+    font-weight: bold;
+    color: #1e88e5;
+}
+
+.case-caption {
+    margin: 14px 0;
+    line-height: 1.5;
+}
+
+.case-actions {
+    text-align: right;
+}
+
+.case-actions .link {
+    margin-left: 12px;
+}
+
+.case-actions .danger {
+    color: #d32f2f;
+}
+
+/* ================= FORENSIC REPORT ================= */
+
+.evidence-img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    margin-top: 10px;
+}
+
+.fault-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.fault-item {
+    background: rgba(30,136,229,0.08);
+    padding: 10px 18px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.fault-percent {
+    color: #d32f2f;
+    font-size: 15px;
+}
+/* ================= FAULT VISUALIZATION ================= */
+
+.fault-visual-box {
+  margin-top: 10px;
+}
+
+.fault-row {
+  margin-bottom: 16px;
+}
+
+.fault-label {
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.suspect-tag {
+  background: #d32f2f;
+  color: white;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.fault-bar-bg {
+  width: 100%;
+  height: 22px;
+  background: #e3ecf5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fault-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1e88e5, #42a5f5);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  padding-right: 10px;
+  line-height: 22px;
+  border-radius: 20px;
+  transition: width 1.2s ease;
+}
+
+.primary-fault .fault-bar-fill {
+  background: linear-gradient(90deg, #d32f2f, #ff5252);
+}
+
+/* ================= IMPACT SEVERITY ================= */
+
+.impact-box {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.impact {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.impact.high {
+  background: rgba(211,47,47,0.15);
+  color: #b71c1c;
+}
+
+.impact.medium {
+  background: rgba(255,143,0,0.15);
+  color: #e65100;
+}
+
+.impact.low {
+  background: rgba(56,142,60,0.15);
+  color: #1b5e20;
+}
+
+
+/* ================= LOADER ================= */
+
+.loader {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.loader p {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #1e88e5;
+}
+
+.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 5px solid #cfe3ff;
+    border-top: 5px solid #1e88e5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* ================= REVEAL ANIMATIONS ================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+.delay-4 { transition-delay: 0.8s; }
+.delay-5 { transition-delay: 1s; }
+/* ========== FAULT VISUAL UPGRADE ========== */
+
+.rank-badge {
+  background: #0f4c81;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 50%;
+  font-size: 13px;
+  margin-right: 10px;
+}
+
+.vehicle-name {
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* vehicle color coding */
+.vehicle-name.car, .fault-bar-fill.car {
+  background: linear-gradient(90deg, #1e88e5, #64b5f6);
+}
+
+.vehicle-name.motorcycle, .fault-bar-fill.motorcycle {
+  background: linear-gradient(90deg, #43a047, #81c784);
+}
+
+.vehicle-name.truck, .fault-bar-fill.truck {
+  background: linear-gradient(90deg, #6d4c41, #a1887f);
+}
+
+.vehicle-name.bus, .fault-bar-fill.bus {
+  background: linear-gradient(90deg, #f9a825, #ffd54f);
+}
+
+.vehicle-name {
+  color: #1f2933;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+.fault-row {
+  margin-bottom: 18px;
+}
+
+.fault-bar-bg {
+  width: 100%;
+  height: 26px;
+  background: #e3ecf5;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.fault-bar-fill {
+  height: 100%;
+  width: 0%;
+  color: white;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  border-radius: 30px;
+  transition: width 1.6s cubic-bezier(.22,.61,.36,1);
+}
+
+.primary-suspect {
+  box-shadow: 0 0 12px rgba(211,47,47,0.6);
+}
+
+/* ========== CONFIDENCE METER ========== */
+
+.confidence-box {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.confidence-meter {
+  width: 70%;
+  height: 16px;
+  background: #dde7f2;
+  border-radius: 20px;
+  margin: 10px auto;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00c853, #1e88e5, #d32f2f);
+  width: 0%;
+  border-radius: 20px;
+  transition: width 2s ease;
+}
+
+.confidence-text {
+  font-weight: 700;
+  color: #0f4c81;
+}

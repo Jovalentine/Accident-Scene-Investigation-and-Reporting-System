@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Oracle Forensic Report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div style="padding:25px;max-width:1200px;margin:auto;">
+
+  <h1 class="title" style="text-align:center;">ORACLE FORENSIC SYSTEM</h1>
+  <p style="text-align:center;"><b>Case ID:</b> {{ result.case_id }}</p>
+
+  <hr>
+
+  <!-- Scene Interpretation -->
+  <div class="glass card fade-section">
+    <h3 class="section-title">Scene Interpretation</h3>
+    <p>{{ result.caption }}</p>
+  </div>
+
+  <!-- Evidence Image -->
+  <div class="glass card fade-section">
+    <h3 class="section-title">Evidence Image</h3>
+
+    <img src="{{ url_for('download', path=result.image_out) }}"
+         style="max-width:100%;border-radius:12px;box-shadow:0 0 20px rgba(0,160,255,0.4);">
+
+    <br><br>
+    <a class="btn" href="/download/{{ result.image_out }}">Download Evidence</a>
+  </div>
+
+  <!-- Fault Attribution -->
+  <!-- Fault Attribution -->
+<div class="glass card fade-section">
+  <h3 class="section-title">Forensic Fault Analysis</h3>
+
+  <div class="fault-visual-box">
+
+    {% set max_fault = result.fault | max(attribute='percent') %}
+
+    {% for f in result.fault %}
+      <div class="fault-row {% if f.percent == max_fault.percent %}primary-fault{% endif %}">
+        
+        <div class="fault-label">
+          {{ f.label | upper }}
+          {% if f.percent == max_fault.percent %}
+            <span class="suspect-tag">PRIMARY SUSPECT</span>
+          {% endif %}
+        </div>
+
+        <div class="fault-bar-bg">
+          <div class="fault-bar-fill" style="width: {{ f.percent }}%;">
+            {{ f.percent }}%
+          </div>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+  <div class="impact-box">
+    <b>Impact Severity:</b>
+    {% if max_fault.percent > 70 %}
+      <span class="impact high">SEVERE COLLISION</span>
+    {% elif max_fault.percent > 35 %}
+      <span class="impact medium">MODERATE COLLISION</span>
+    {% else %}
+      <span class="impact low">MINOR IMPACT</span>
+    {% endif %}
+  </div>
+
+</div>
+
+
+  <!-- Explanation -->
+  <div class="glass card fade-section">
+    <h3 class="section-title">Forensic Explanation</h3>
+    <p>{{ result.explanation }}</p>
+  </div>
+
+  <div style="margin-top:25px;text-align:center;">
+    <a class="btn" href="/dashboard">Back to Dashboard</a>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>
